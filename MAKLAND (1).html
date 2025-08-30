@@ -1,0 +1,169 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Beranda Garden</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f7fdf6; color: #333; }
+    header { background: #4caf50; color: white; text-align: center; padding: 1rem; }
+    h1, h2, h3 { margin: 0.5rem 0; }
+    .section { padding: 2rem; }
+    .plants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+    .plant-card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 1rem; cursor: pointer; transition: transform 0.2s; }
+    .plant-card:hover { transform: translateY(-5px); }
+    .plant-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+    .plant-details { display: none; background: white; padding: 2rem; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 600px; width: 90%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 10; overflow-y: auto; max-height: 80vh; }
+    .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 5; }
+    .close-btn { float: right; cursor: pointer; font-weight: bold; }
+    p { margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 My Beranda Garden 🌸</h1>
+</header>
+
+<div class="section">
+  <h2>Belongs to Me</h2>
+  <div class="plants-grid">
+    <div class="plant-card" onclick="showDetails('spider')">
+      <img src="spider_plant.jpg" alt="Spider Plant">
+      <h3>Spider Plant 🕷️</h3>
+      <p>Chlorophytum comosum</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('crown')">
+      <img src="crown_of_thorns.jpg" alt="Crown of Thorns">
+      <h3>Crown of Thorns 🌵</h3>
+      <p>Euphorbia milii</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('jasmine')">
+      <img src="arabian_jasmine.jpg" alt="Arabian Jasmine">
+      <h3>Arabian Jasmine 🌸</h3>
+      <p>Jasminum sambac</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('moss')">
+      <img src="moss_rose.jpg" alt="Moss Rose">
+      <h3>Moss Rose 🌺</h3>
+      <p>Portulaca grandiflora</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('butterfly')">
+      <img src="butterfly_plant.jpg" alt="Butterfly Plant">
+      <h3>Butterfly Plant 🦋</h3>
+      <p>Oxalis triangularis</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('canna')">
+      <img src="canna_lily.jpg" alt="Canna Lily">
+      <h3>Canna Lily 🌱</h3>
+      <p>Canna indica</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('dragon')">
+      <img src="dragon_fruit.jpg" alt="Dragon Fruit Plant">
+      <h3>Dragon Fruit Plant 🐉</h3>
+      <p>Hylocereus undatus</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Caring Others</h2>
+  <div class="plants-grid">
+    <div class="plant-card" onclick="showDetails('jungle')">
+      <img src="jungle_geranium.jpg" alt="Jungle Geranium">
+      <h3>Jungle Geranium 🌺</h3>
+      <p>Ixora coccinea</p>
+    </div>
+    <div class="plant-card" onclick="showDetails('dumb')">
+      <img src="dumb_cane.jpg" alt="Dumb Cane">
+      <h3>Dumb Cane 🌿</h3>
+      <p>Dieffenbachia</p>
+    </div>
+  </div>
+</div>
+
+<!-- Plant Details Modal -->
+<div class="overlay" id="overlay" onclick="closeDetails()"></div>
+<div class="plant-details" id="plantDetails">
+  <span class="close-btn" onclick="closeDetails()">✖</span>
+  <h2 id="detailTitle">Plant Name</h2>
+  <p id="detailScientific"></p>
+  <p id="detailSpecialty"></p>
+  <p id="detailCaution"></p>
+</div>
+
+<script>
+  const plantsData = {
+    spider: {
+      title: 'Spider Plant 🕷️',
+      scientific: 'Chlorophytum comosum',
+      specialty: '✅ Air Purifier: Removes indoor toxins like formaldehyde and xylene. Easy propagation with spiderettes.',
+      caution: ''
+    },
+    crown: {
+      title: 'Crown of Thorns 🌵',
+      scientific: 'Euphorbia milii',
+      specialty: '✅ Continuous blooming. Drought tolerant.',
+      caution: '⚠️ Contains toxic milky sap. Wear gloves and keep away from children/pets.'
+    },
+    jasmine: {
+      title: 'Arabian Jasmine 🌸',
+      scientific: 'Jasminum sambac',
+      specialty: '✅ Fragrant blooms, cultural and religious significance.',
+      caution: ''
+    },
+    moss: {
+      title: 'Moss Rose 🌺',
+      scientific: 'Portulaca grandiflora',
+      specialty: '✅ Thrives in full sun. Drought tolerant. Easy propagation from broken branches.',
+      caution: ''
+    },
+    butterfly: {
+      title: 'Butterfly Plant 🦋',
+      scientific: 'Oxalis triangularis',
+      specialty: '✅ Butterfly-like leaves. Leaves open in day, fold at night. Symbol of positive energy.',
+      caution: '⚠️ Contains oxalates, mild toxicity if ingested. Keep away from children/pets.'
+    },
+    canna: {
+      title: 'Canna Lily 🌱',
+      scientific: 'Canna indica',
+      specialty: '✅ Large, striking flowers. Attracts pollinators. Can grow in containers or water gardens.',
+      caution: ''
+    },
+    dragon: {
+      title: 'Dragon Fruit Plant 🐉',
+      scientific: 'Hylocereus undatus',
+      specialty: '✅ Exotic fruit rich in vitamin C and fiber. Night bloomer. Climbing cactus.',
+      caution: '⚠️ Spines present.'
+    },
+    jungle: {
+      title: 'Jungle Geranium 🌺',
+      scientific: 'Ixora coccinea',
+      specialty: '✅ Vibrant clustered blooms. Attracts butterflies/hummingbirds. Extended blooming period.',
+      caution: ''
+    },
+    dumb: {
+      title: 'Dumb Cane 🌿',
+      scientific: 'Dieffenbachia',
+      specialty: '✅ Ornamental foliage. Low-light tolerant. Air purification.',
+      caution: '⚠️ Highly toxic. Can cause severe irritation and swelling if ingested. Keep away from children/pets.'
+    }
+  };
+
+  function showDetails(id) {
+    document.getElementById('plantDetails').style.display = 'block';
+    document.getElementById('overlay').style.display = 'block';
+    document.getElementById('detailTitle').innerText = plantsData[id].title;
+    document.getElementById('detailScientific').innerText = plantsData[id].scientific;
+    document.getElementById('detailSpecialty').innerText = plantsData[id].specialty;
+    document.getElementById('detailCaution').innerText = plantsData[id].caution;
+  }
+
+  function closeDetails() {
+    document.getElementById('plantDetails').style.display = 'none';
+    document.getElementById('overlay').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
